@@ -1,0 +1,48 @@
+---
+title: Startup
+description: Define the venture entity with vision, mission, and stage
+---
+
+## Schema
+
+```typescript
+interface Startup {
+  name: string
+  tagline: string
+  vision: string
+  mission: string
+  stage: 'idea' | 'pre-seed' | 'seed' | 'series-a' | 'series-b' | 'growth' | 'scale'
+  founded: Date
+  domain: string
+  industry: string[]
+  values: string[]
+}
+```
+
+## Example
+
+```yaml
+startup:
+  name: "Acme AI"
+  tagline: "AI that works for you"
+  vision: "A world where AI handles the mundane so humans can focus on the meaningful"
+  mission: "To build AI agents that automate business operations"
+  stage: "seed"
+  founded: "2024-01-15"
+  domain: "acme.ai"
+  industry:
+    - "artificial-intelligence"
+    - "saas"
+    - "automation"
+  values:
+    - "User-first"
+    - "Ship fast"
+    - "Radical transparency"
+```
+
+## Relationships
+
+- A Startup has one [Business](/business-as-code/business) model
+- A Startup has one or more [Products](/business-as-code/product)
+- A Startup employs [Humans](/business-as-code/human) and [Agents](/business-as-code/agent)
+- A Startup tracks [Financials](/business-as-code/financials)

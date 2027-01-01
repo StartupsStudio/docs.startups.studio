@@ -1,0 +1,236 @@
+---
+title: API
+description: REST API for Sales Builder
+---
+
+## Base URL
+
+```
+https://api.sb/sales
+```
+
+## Authentication
+
+```bash
+curl https://api.sb/sales \
+  -H "Authorization: Bearer sb_live_xxxxx"
+```
+
+## Endpoints
+
+### Create Campaign
+
+```http
+POST /campaigns
+```
+
+```json
+{
+  "name": "Q1 Product Launch",
+  "goal": "awareness",
+  "channels": ["content", "social", "outbound"],
+  "budget": { "daily": 500 },
+  "audience": {
+    "personas": ["startup-founder", "growth-marketer"],
+    "industries": ["saas", "fintech"]
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "emoji": "📋",
+  "message": "Campaign created!",
+  "campaign": {
+    "id": "cmp_7Kx9mNpL",
+    "name": "Q1 Product Launch",
+    "status": "draft",
+    "channels": {
+      "content": { "status": "pending", "emoji": "📝" },
+      "social": { "status": "pending", "emoji": "📱" },
+      "outbound": { "status": "pending", "emoji": "📧" }
+    },
+    "estimated_reach": "~50,000"
+  },
+  "next": {
+    "deploy": "POST /campaigns/cmp_7Kx9mNpL/deploy"
+  }
+}
+```
+
+### Deploy Campaign
+
+```http
+POST /campaigns/:id/deploy
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "emoji": "🚀",
+  "message": "Campaign is live!",
+  "campaign": {
+    "id": "cmp_7Kx9mNpL",
+    "status": "active",
+    "deployed_at": "2025-01-15T09:00:00Z"
+  },
+  "agents": [
+    { "id": "reed", "channel": "content", "emoji": "✍️", "status": "working" },
+    { "id": "mark", "channel": "social", "emoji": "📣", "status": "working" },
+    { "id": "sarah", "channel": "outbound", "emoji": "📮", "status": "working" }
+  ]
+}
+```
+
+### Generate Content
+
+```http
+POST /content/generate
+```
+
+```json
+{
+  "type": "blog",
+  "topic": "How AI Agents Transform Sales",
+  "tone": "professional",
+  "keywords": ["ai sales", "automation"]
+}
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "emoji": "✍️",
+  "content": {
+    "id": "cnt_xxxxx",
+    "title": "How AI Agents Are Revolutionizing Sales in 2025",
+    "status": "ready",
+    "metadata": {
+      "word_count": 1847,
+      "seo_score": 92,
+      "reading_time": "8 min"
+    }
+  },
+  "suggested_channels": ["blog", "linkedin", "medium"]
+}
+```
+
+### Publish Content
+
+```http
+POST /content/:id/publish
+```
+
+```json
+{
+  "channels": ["blog", "linkedin"],
+  "schedule": {
+    "blog": "now",
+    "linkedin": "2025-01-16T10:00:00Z"
+  }
+}
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "emoji": "🚀",
+  "publications": [
+    { "channel": "blog", "url": "https://blog.acme.io/ai-agents", "emoji": "✅" },
+    { "channel": "linkedin", "scheduled_for": "2025-01-16T10:00:00Z", "emoji": "📅" }
+  ]
+}
+```
+
+### Get Analytics Dashboard
+
+```http
+GET /analytics/dashboard?period=30d
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "emoji": "📊",
+  "period": "last_30_days",
+  "overview": {
+    "revenue": { "value": 47500, "trend": "up", "change": "+23%", "emoji": "💰" },
+    "leads": { "value": 892, "trend": "up", "change": "+45%", "emoji": "🎯" },
+    "traffic": { "value": 125000, "trend": "up", "change": "+67%", "emoji": "📈" },
+    "conversions": { "value": 45, "trend": "up", "change": "+12%", "emoji": "✅" }
+  },
+  "channels": {
+    "content": { "traffic": 45000, "leads": 234, "roi": "4.2x", "emoji": "🔥" },
+    "social": { "impressions": 890000, "engagement": "4.7%", "emoji": "🔥" },
+    "outbound": { "sent": 5600, "replies": 456, "meetings": 34, "emoji": "✅" }
+  },
+  "recommendations": [
+    { "emoji": "💡", "action": "Increase LinkedIn frequency", "impact": "+15% reach" }
+  ]
+}
+```
+
+### Get Leads
+
+```http
+GET /leads?stage=consideration&score_min=70
+```
+
+**Response:**
+
+```json
+{
+  "ok": true,
+  "leads": [
+    {
+      "id": "lead_xxxxx",
+      "email": "jane@startup.io",
+      "company": "Startup.io",
+      "stage": "consideration",
+      "emoji": "🤔",
+      "score": 85,
+      "source": { "channel": "content", "asset": "AI Whitepaper" },
+      "next_action": { "type": "outreach", "emoji": "📞" }
+    }
+  ],
+  "summary": {
+    "total": 234,
+    "by_stage": {
+      "awareness": { "count": 89, "emoji": "👋" },
+      "consideration": { "count": 67, "emoji": "🤔" },
+      "decision": { "count": 45, "emoji": "💭" },
+      "customer": { "count": 28, "emoji": "🎉" }
+    }
+  }
+}
+```
+
+## All Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/campaigns` | Create campaign |
+| `GET` | `/campaigns` | List campaigns |
+| `GET` | `/campaigns/:id` | Get campaign |
+| `POST` | `/campaigns/:id/deploy` | Deploy campaign |
+| `POST` | `/campaigns/:id/pause` | Pause campaign |
+| `GET` | `/channels` | List channels |
+| `PUT` | `/channels/:channel` | Configure channel |
+| `POST` | `/content/generate` | Generate content |
+| `POST` | `/content/:id/publish` | Publish content |
+| `GET` | `/leads` | List leads |
+| `POST` | `/leads/:id/outreach` | Trigger outreach |
+| `GET` | `/analytics/dashboard` | Get dashboard |
+| `GET` | `/analytics/channel/:channel` | Channel analytics |
+| `GET` | `/agents` | List agents |

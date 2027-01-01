@@ -1,0 +1,105 @@
+---
+title: Human
+description: Human team members and their roles
+---
+
+## Schema
+
+```typescript
+interface Human {
+  name: string
+  role: string
+  department: string
+  responsibilities: string[]
+  reports_to: string | null
+  manages: string[]
+  agents: string[]
+  skills: string[]
+  allocation: number
+}
+
+interface Team {
+  name: string
+  department: string
+  lead: string
+  members: string[]
+  agents: string[]
+  mission: string
+}
+```
+
+## Example
+
+```yaml
+humans:
+  - name: "Sarah Chen"
+    role: "CEO & Co-founder"
+    department: "Executive"
+    responsibilities:
+      - "Company vision and strategy"
+      - "Fundraising"
+      - "Key partnerships"
+      - "Board management"
+    reports_to: null
+    manages: ["tom", "priya", "mark"]
+    agents: []
+    skills:
+      - "Leadership"
+      - "Strategy"
+      - "Sales"
+    allocation: 1.0
+
+  - name: "Tom Williams"
+    role: "CTO & Co-founder"
+    department: "Engineering"
+    responsibilities:
+      - "Technical architecture"
+      - "Engineering team leadership"
+      - "Technology strategy"
+    reports_to: "sarah"
+    manages: ["cody", "quinn", "reed"]
+    agents: ["code-review-agent"]
+    skills:
+      - "Architecture"
+      - "AI/ML"
+      - "Engineering Management"
+    allocation: 1.0
+
+  - name: "Jordan Lee"
+    role: "Support Lead"
+    department: "Customer Success"
+    responsibilities:
+      - "Customer support operations"
+      - "Agent supervision"
+      - "Escalation handling"
+    reports_to: "priya"
+    manages: []
+    agents: ["casey", "support-triage-agent"]
+    skills:
+      - "Customer Service"
+      - "Technical Support"
+      - "Agent Management"
+    allocation: 1.0
+
+teams:
+  - name: "Engineering"
+    department: "Product"
+    lead: "tom"
+    members: ["cody", "quinn", "reed"]
+    agents: ["code-review-agent", "deploy-agent"]
+    mission: "Build and maintain the platform"
+
+  - name: "Customer Success"
+    department: "GTM"
+    lead: "priya"
+    members: ["jordan", "maya"]
+    agents: ["casey", "alex"]
+    mission: "Ensure customer success and retention"
+```
+
+## Relationships
+
+- Humans supervise [Agents](/business-as-code/agent)
+- Humans execute [Workflows](/business-as-code/workflows)
+- Humans build [Product](/business-as-code/product) and deliver [Services](/business-as-code/services)
+- Humans are funded by [Financials](/business-as-code/financials)

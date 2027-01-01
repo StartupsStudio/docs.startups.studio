@@ -1,0 +1,130 @@
+---
+title: Site
+description: Web presence and marketing sites
+---
+
+## Schema
+
+```typescript
+interface Site {
+  name: string
+  type: 'marketing' | 'docs' | 'blog' | 'landing' | 'portal'
+  domain: string
+  pages: Page[]
+  seo: SEOConfig
+  analytics: AnalyticsConfig
+}
+
+interface Page {
+  path: string
+  title: string
+  description: string
+  template: string
+  sections: Section[]
+}
+
+interface SEOConfig {
+  title: string
+  description: string
+  keywords: string[]
+  ogImage: string
+  sitemap: boolean
+  robots: string
+}
+
+interface AnalyticsConfig {
+  providers: string[]
+  goals: Goal[]
+  funnels: Funnel[]
+}
+```
+
+## Example
+
+```yaml
+sites:
+  - name: "Marketing Site"
+    type: "marketing"
+    domain: "acme.ai"
+
+    seo:
+      title: "Acme AI - AI That Works For You"
+      description: "Build and deploy AI agents that automate your business operations"
+      keywords:
+        - "ai agents"
+        - "business automation"
+        - "workflow automation"
+      ogImage: "/og-image.png"
+      sitemap: true
+      robots: "index, follow"
+
+    pages:
+      - path: "/"
+        title: "Home"
+        template: "hero"
+        sections:
+          - type: "hero"
+            headline: "AI That Works For You"
+            subheadline: "Build and deploy AI agents in minutes"
+            cta: "Get Started Free"
+          - type: "features"
+            items: ["workflow-builder", "ai-copilot", "integrations"]
+          - type: "testimonials"
+          - type: "pricing"
+          - type: "cta"
+
+      - path: "/pricing"
+        title: "Pricing"
+        template: "pricing"
+        sections:
+          - type: "pricing-table"
+          - type: "faq"
+          - type: "cta"
+
+      - path: "/about"
+        title: "About Us"
+        template: "content"
+        sections:
+          - type: "story"
+          - type: "team"
+          - type: "values"
+
+    analytics:
+      providers: ["google-analytics", "posthog"]
+      goals:
+        - name: "Signup"
+          event: "form.submitted"
+          value: 100
+        - name: "Demo Request"
+          event: "demo.requested"
+          value: 500
+      funnels:
+        - name: "Signup Funnel"
+          steps:
+            - "homepage.viewed"
+            - "pricing.viewed"
+            - "signup.started"
+            - "signup.completed"
+
+  - name: "Documentation"
+    type: "docs"
+    domain: "docs.acme.ai"
+
+    pages:
+      - path: "/"
+        title: "Documentation"
+        template: "docs-home"
+      - path: "/getting-started"
+        title: "Getting Started"
+        template: "docs"
+      - path: "/api-reference"
+        title: "API Reference"
+        template: "api-docs"
+```
+
+## Relationships
+
+- Site promotes [Product](/business-as-code/product) and [Business](/business-as-code/business)
+- Site documents [API](/business-as-code/api)
+- Site drives leads for [Workflows](/business-as-code/workflows)
+- Site is maintained by [Agents](/business-as-code/agent) and [Humans](/business-as-code/human)

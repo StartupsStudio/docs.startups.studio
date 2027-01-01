@@ -1,0 +1,6 @@
+{
+  "title": "Startup Builder",
+  "description": "Define startups with Business-as-Code",
+  "root": true,
+  "pages": ["index", "---", "api", "cli", "mcp", "sdk", "---", "getting-started", "business-model", "configuration", "examples"]
+}

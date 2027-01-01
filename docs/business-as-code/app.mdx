@@ -1,0 +1,113 @@
+---
+title: App
+description: Application interfaces and experiences
+---
+
+## Schema
+
+```typescript
+interface App {
+  name: string
+  type: 'web' | 'mobile' | 'desktop' | 'extension' | 'embedded'
+  platform: string[]
+  features: AppFeature[]
+  authentication: AuthConfig
+  navigation: Navigation
+}
+
+interface AppFeature {
+  name: string
+  route: string
+  description: string
+  permissions: string[]
+}
+
+interface AuthConfig {
+  providers: string[]
+  mfa: boolean
+  sso: boolean
+  session: SessionConfig
+}
+
+interface Navigation {
+  primary: NavItem[]
+  secondary: NavItem[]
+}
+```
+
+## Example
+
+```yaml
+apps:
+  - name: "Dashboard"
+    type: "web"
+    platform: ["browser"]
+    description: "Main customer-facing web application"
+    url: "https://app.acme.ai"
+
+    authentication:
+      providers: ["email", "google", "github"]
+      mfa: true
+      sso: true
+      session:
+        duration: "7d"
+        refresh: true
+
+    features:
+      - name: "Workflow Builder"
+        route: "/workflows"
+        description: "Create and manage automation workflows"
+        permissions: ["workflows:read", "workflows:write"]
+
+      - name: "Analytics"
+        route: "/analytics"
+        description: "View usage metrics and insights"
+        permissions: ["analytics:read"]
+
+      - name: "Team Settings"
+        route: "/settings/team"
+        description: "Manage team members and permissions"
+        permissions: ["team:admin"]
+
+    navigation:
+      primary:
+        - label: "Home"
+          route: "/"
+          icon: "home"
+        - label: "Workflows"
+          route: "/workflows"
+          icon: "workflow"
+        - label: "Analytics"
+          route: "/analytics"
+          icon: "chart"
+      secondary:
+        - label: "Settings"
+          route: "/settings"
+          icon: "settings"
+        - label: "Help"
+          route: "/help"
+          icon: "help"
+
+  - name: "Mobile App"
+    type: "mobile"
+    platform: ["ios", "android"]
+    description: "Mobile companion app for on-the-go access"
+
+    features:
+      - name: "Notifications"
+        route: "/notifications"
+        description: "Real-time alerts and updates"
+        permissions: ["notifications:read"]
+
+      - name: "Quick Actions"
+        route: "/actions"
+        description: "Approve and execute common tasks"
+        permissions: ["actions:execute"]
+```
+
+## Relationships
+
+- App exposes [Product](/business-as-code/product) features
+- App authenticates [Humans](/business-as-code/human)
+- App is built by [Agents](/business-as-code/agent) and [Humans](/business-as-code/human)
+- App connects to [API](/business-as-code/api)

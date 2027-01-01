@@ -1,0 +1,37 @@
+---
+title: Configuration
+description: Configuration reference for Startup Builder
+---
+
+## Schema Overview
+
+Your startup definition follows a structured schema that captures all aspects of your business.
+
+## Core Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Your startup's name |
+| `description` | string | Brief description of what you do |
+| `mission` | string | Your company's mission statement |
+| `stage` | enum | Current stage (idea, mvp, growth, scale) |
+
+## Business Model Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `revenue_model` | enum | Primary revenue model |
+| `pricing` | object | Pricing tiers and structure |
+| `target_market` | object | Market size and segments |
+
+## Product Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `features` | array | List of product features |
+| `roadmap` | array | Planned feature releases |
+| `integrations` | array | Third-party integrations |
+
+## Validation
+
+The configuration is validated against the schema to ensure completeness and consistency.

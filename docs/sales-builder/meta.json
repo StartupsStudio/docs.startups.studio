@@ -1,0 +1,6 @@
+{
+  "title": "Sales Builder",
+  "description": "Autonomous agents for growth",
+  "root": true,
+  "pages": ["index", "---", "api", "cli", "mcp", "sdk", "---", "content-marketing", "seo-aeo", "social", "directories", "outbound", "inbound"]
+}

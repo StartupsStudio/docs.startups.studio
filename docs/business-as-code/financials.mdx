@@ -1,0 +1,105 @@
+---
+title: Financials
+description: Financial models, metrics, and projections
+---
+
+## Schema
+
+```typescript
+interface Financials {
+  metrics: Metrics
+  projections: Projection[]
+  funding: FundingRound[]
+  expenses: ExpenseCategory[]
+  runway: Runway
+}
+
+interface Metrics {
+  arr: number
+  mrr: number
+  customers: number
+  churn: number
+  ltv: number
+  cac: number
+  nrr: number
+}
+
+interface Projection {
+  period: string
+  revenue: number
+  expenses: number
+  customers: number
+  headcount: number
+}
+
+interface FundingRound {
+  type: 'pre-seed' | 'seed' | 'series-a' | 'series-b' | 'series-c'
+  amount: number
+  date: Date
+  valuation: number
+  investors: string[]
+}
+```
+
+## Example
+
+```yaml
+financials:
+  metrics:
+    arr: 1200000
+    mrr: 100000
+    customers: 150
+    churn: 0.02
+    ltv: 24000
+    cac: 2000
+    nrr: 1.15
+
+  projections:
+    - period: "Q1 2025"
+      revenue: 350000
+      expenses: 400000
+      customers: 180
+      headcount: 15
+
+    - period: "Q2 2025"
+      revenue: 450000
+      expenses: 450000
+      customers: 220
+      headcount: 18
+
+    - period: "Q3 2025"
+      revenue: 600000
+      expenses: 500000
+      customers: 280
+      headcount: 22
+
+  funding:
+    - type: "seed"
+      amount: 3000000
+      date: "2024-06-01"
+      valuation: 15000000
+      investors:
+        - "Acme Ventures"
+        - "Founder Fund"
+
+  expenses:
+    - category: "Payroll"
+      monthly: 200000
+    - category: "Infrastructure"
+      monthly: 25000
+    - category: "Marketing"
+      monthly: 50000
+    - category: "Operations"
+      monthly: 15000
+
+  runway:
+    months: 18
+    burnRate: 300000
+    cashOnHand: 5400000
+```
+
+## Relationships
+
+- Financials are driven by [Business](/business-as-code/business) model
+- Financials fund [Humans](/business-as-code/human) and [Agents](/business-as-code/agent)
+- Financials inform [Startup](/business-as-code/startup) stage

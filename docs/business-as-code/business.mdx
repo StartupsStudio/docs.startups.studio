@@ -1,0 +1,88 @@
+---
+title: Business
+description: Business model, revenue streams, and market positioning
+---
+
+## Schema
+
+```typescript
+interface Business {
+  model: BusinessModel
+  revenue: RevenueStream[]
+  segments: CustomerSegment[]
+  positioning: Positioning
+  competitors: Competitor[]
+}
+
+interface BusinessModel {
+  type: 'saas' | 'marketplace' | 'transactional' | 'subscription' | 'freemium' | 'usage-based'
+  description: string
+}
+
+interface RevenueStream {
+  name: string
+  type: 'recurring' | 'one-time' | 'usage' | 'commission'
+  pricing: PricingModel
+}
+
+interface CustomerSegment {
+  name: string
+  description: string
+  size: string
+  painPoints: string[]
+  willingness: 'low' | 'medium' | 'high'
+}
+```
+
+## Example
+
+```yaml
+business:
+  model:
+    type: "saas"
+    description: "B2B SaaS platform with usage-based pricing"
+
+  revenue:
+    - name: "Platform Subscription"
+      type: "recurring"
+      pricing:
+        tiers:
+          - name: "Starter"
+            price: 49
+            period: "month"
+          - name: "Pro"
+            price: 199
+            period: "month"
+          - name: "Enterprise"
+            price: "custom"
+            period: "annual"
+
+    - name: "API Usage"
+      type: "usage"
+      pricing:
+        unit: "request"
+        rate: 0.001
+
+  segments:
+    - name: "SMB"
+      description: "Small businesses with 10-50 employees"
+      size: "2M businesses"
+      painPoints:
+        - "Manual data entry"
+        - "Lack of automation"
+      willingness: "medium"
+
+    - name: "Enterprise"
+      description: "Large organizations with 500+ employees"
+      size: "50K businesses"
+      painPoints:
+        - "Integration complexity"
+        - "Compliance requirements"
+      willingness: "high"
+```
+
+## Relationships
+
+- Business is owned by a [Startup](/business-as-code/startup)
+- Business drives [Product](/business-as-code/product) decisions
+- Business informs [Financials](/business-as-code/financials) projections

@@ -1,0 +1,6 @@
+{
+  "title": "Business-as-Code",
+  "description": "Define Autonomous Businesses",
+  "root": true,
+  "pages": ["index", "startup", "business", "product", "services", "financials", "workflows", "agent", "human", "app", "api", "site"]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Services Builder",
+  "description": "AI-delivered Services-as-Software",
+  "root": true,
+  "pages": ["index", "---", "api", "cli", "mcp", "sdk", "---", "getting-started", "ai-services", "automation", "examples"]
+}

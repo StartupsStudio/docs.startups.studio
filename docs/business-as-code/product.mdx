@@ -1,0 +1,81 @@
+---
+title: Product
+description: Product definition, features, and roadmap
+---
+
+## Schema
+
+```typescript
+interface Product {
+  name: string
+  description: string
+  type: 'platform' | 'tool' | 'service' | 'api' | 'marketplace'
+  features: Feature[]
+  roadmap: RoadmapItem[]
+  integrations: Integration[]
+}
+
+interface Feature {
+  name: string
+  description: string
+  status: 'planned' | 'in-progress' | 'beta' | 'ga' | 'deprecated'
+  tier: string[]
+}
+
+interface RoadmapItem {
+  name: string
+  description: string
+  quarter: string
+  priority: 'critical' | 'high' | 'medium' | 'low'
+}
+```
+
+## Example
+
+```yaml
+product:
+  name: "Acme Platform"
+  description: "AI-powered business automation platform"
+  type: "platform"
+
+  features:
+    - name: "Workflow Builder"
+      description: "Visual drag-and-drop workflow automation"
+      status: "ga"
+      tier: ["starter", "pro", "enterprise"]
+
+    - name: "AI Copilot"
+      description: "Natural language interface for complex tasks"
+      status: "beta"
+      tier: ["pro", "enterprise"]
+
+    - name: "Custom Integrations"
+      description: "Build and deploy custom integrations"
+      status: "planned"
+      tier: ["enterprise"]
+
+  roadmap:
+    - name: "Multi-tenant Workspaces"
+      description: "Support for multiple isolated workspaces"
+      quarter: "Q1 2025"
+      priority: "high"
+
+    - name: "Mobile App"
+      description: "Native iOS and Android applications"
+      quarter: "Q2 2025"
+      priority: "medium"
+
+  integrations:
+    - name: "Slack"
+      status: "ga"
+    - name: "Salesforce"
+      status: "beta"
+    - name: "HubSpot"
+      status: "planned"
+```
+
+## Relationships
+
+- Product delivers on [Business](/business-as-code/business) model
+- Product is built by [Agents](/business-as-code/agent) and [Humans](/business-as-code/human)
+- Product is exposed via [App](/business-as-code/app), [API](/business-as-code/api), and [Site](/business-as-code/site)

@@ -1,0 +1,249 @@
+---
+title: CLI
+description: Command-line interface for Startup Builder
+---
+
+## Installation
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+  ```bash
+  npm install -g startup-builder
+  ```
+  </Tab>
+  <Tab value="pnpm">
+  ```bash
+  pnpm add -g startup-builder
+  ```
+  </Tab>
+  <Tab value="yarn">
+  ```bash
+  yarn global add startup-builder
+  ```
+  </Tab>
+  <Tab value="bun">
+  ```bash
+  bun add -g startup-builder
+  ```
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+  ```bash
+  npm create startups
+  ```
+  </Tab>
+  <Tab value="pnpm">
+  ```bash
+  pnpm create startups
+  ```
+  </Tab>
+  <Tab value="yarn">
+  ```bash
+  yarn create startups
+  ```
+  </Tab>
+  <Tab value="bun">
+  ```bash
+  bun create startups
+  ```
+  </Tab>
+</Tabs>
+
+## Commands
+
+### `startup init`
+
+Initialize a new startup definition interactively.
+
+```bash
+$ startup init
+
+🚀 Welcome to Startup Builder!
+
+? Startup name: Acme AI
+? Tagline: AI that works for you
+? Stage: seed
+? Industry: saas, ai
+
+✅ Created startup.yaml
+```
+
+### `startup show`
+
+Display your startup summary.
+
+```bash
+$ startup show
+
+╔═══════════════════════════════════════════╗
+║  🚀 Acme AI                               ║
+║  "AI that works for you"                   ║
+╚═══════════════════════════════════════════╝
+
+📊 Stage: Seed        💰 Model: SaaS
+🏭 Industry: AI       🌍 TAM: $4.2B
+
+┌─ METRICS ─────────────────────────────────┐
+│ 💵 ARR:      $540K    📈 Growth:  15%    │
+│ 👥 Users:    45       🔄 Churn:   3%     │
+│ 🛫 Runway:   14 mo    🔥 Burn:    $105K  │
+└───────────────────────────────────────────┘
+```
+
+### `startup validate`
+
+Check your business model for gaps.
+
+```bash
+$ startup validate
+
+🔍 Validating Acme AI...
+
+SCORE: 72/100 (B)
+
+✅ PASSING
+  ✓ Business model defined
+  ✓ Target market identified
+  ✓ Unit economics positive
+
+⚠️ WARNINGS
+  ! Missing competitive analysis
+  ! Roadmap not defined
+
+💡 Run `startup analyze competitors` to fix
+```
+
+### `startup score`
+
+Get a quick viability score.
+
+```bash
+$ startup score
+
+🎯 Viability Score: 72/100
+
+  Business Model  ████████░░  80%
+  Market         ███████░░░  70%
+  Product        ██████░░░░  60%
+  Team           █████████░  90%
+```
+
+### `startup generate pitch`
+
+Generate a pitch deck.
+
+```bash
+$ startup generate pitch
+
+📊 Generating pitch deck...
+
+? Style: Sequoia
+? Format: PDF
+
+✅ Generated: ./generated/pitch.pdf
+🔗 Share: https://pitch.sb/abc123
+```
+
+### `startup runway`
+
+Calculate your runway.
+
+```bash
+$ startup runway
+
+🛫 Runway Analysis
+
+  Months: 14
+  End: February 2027
+  Burn: $105K/mo
+
+  Scenarios:
+  📊 Current:    14 months
+  🚀 Hit targets: 18 months
+  🐢 Conservative: 20 months
+
+⏰ Start fundraising by Aug 2026
+```
+
+### `startup deploy`
+
+Deploy to startups.studio.
+
+```bash
+$ startup deploy
+
+🚀 Deploying Acme AI...
+
+✅ Deployed to https://acme-ai.startups.studio
+```
+
+## Configuration
+
+Your startup is defined in `startup.yaml`:
+
+```yaml
+startup:
+  name: Acme AI
+  tagline: AI that works for you
+  stage: seed
+  industry: [saas, ai]
+
+business:
+  model: saas
+  revenue:
+    - type: subscription
+      tiers: [starter, pro, enterprise]
+
+financials:
+  metrics:
+    arr: 540000
+    customers: 45
+    churn: 0.03
+```
+
+## create-startups
+
+Bootstrap a complete startup project:
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">
+  ```bash
+  npm create startups
+  npm create startups my-startup
+  npm create startups my-startup -- --template saas
+  ```
+  </Tab>
+  <Tab value="pnpm">
+  ```bash
+  pnpm create startups
+  pnpm create startups my-startup
+  pnpm create startups my-startup --template saas
+  ```
+  </Tab>
+  <Tab value="yarn">
+  ```bash
+  yarn create startups
+  yarn create startups my-startup
+  yarn create startups my-startup --template saas
+  ```
+  </Tab>
+  <Tab value="bun">
+  ```bash
+  bun create startups
+  bun create startups my-startup
+  bun create startups my-startup --template saas
+  ```
+  </Tab>
+</Tabs>
+
+This creates:
+- `startup.yaml` - Your startup definition
+- `business.yaml` - Business model details
+- `product.yaml` - Product configuration
+- `.startup/` - Local configuration
+
+Templates: `saas`, `marketplace`, `agency`, `services`

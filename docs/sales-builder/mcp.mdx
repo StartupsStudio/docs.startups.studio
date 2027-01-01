@@ -1,0 +1,252 @@
+---
+title: MCP
+description: Model Context Protocol server for AI growth automation
+---
+
+## Overview
+
+The Sales Builder MCP server enables AI assistants to manage growth campaigns, generate content, and track performance.
+
+## Configuration
+
+```json
+{
+  "mcpServers": {
+    "sales-builder": {
+      "url": "https://mcp.sb/sales",
+      "apiKey": "${SALES_API_KEY}"
+    }
+  }
+}
+```
+
+## Tools
+
+### `sales_campaign_create`
+
+Create a multi-channel campaign.
+
+```typescript
+{
+  name: "sales_campaign_create",
+  description: "Create a growth campaign",
+  inputSchema: {
+    type: "object",
+    properties: {
+      name: { type: "string" },
+      goal: { enum: ["awareness", "consideration", "decision", "retention"] },
+      channels: { type: "array", items: { type: "string" } },
+      budget: { type: "object", properties: { daily: { type: "number" } } }
+    },
+    required: ["name", "channels"]
+  }
+}
+```
+
+### `sales_campaign_deploy`
+
+Deploy a campaign.
+
+```typescript
+{
+  name: "sales_campaign_deploy",
+  description: "Deploy and activate a campaign",
+  inputSchema: {
+    type: "object",
+    properties: {
+      campaign_id: { type: "string" }
+    },
+    required: ["campaign_id"]
+  }
+}
+```
+
+### `sales_content_generate`
+
+Generate content.
+
+```typescript
+{
+  name: "sales_content_generate",
+  description: "Generate content with AI",
+  inputSchema: {
+    type: "object",
+    properties: {
+      type: { enum: ["blog", "social", "email", "landing_page"] },
+      topic: { type: "string" },
+      tone: { type: "string" },
+      keywords: { type: "array", items: { type: "string" } }
+    },
+    required: ["type", "topic"]
+  }
+}
+```
+
+### `sales_content_publish`
+
+Publish content to channels.
+
+```typescript
+{
+  name: "sales_content_publish",
+  description: "Publish content across channels",
+  inputSchema: {
+    type: "object",
+    properties: {
+      content_id: { type: "string" },
+      channels: { type: "array", items: { type: "string" } },
+      schedule: { type: "object" }
+    },
+    required: ["content_id", "channels"]
+  }
+}
+```
+
+### `sales_analytics_dashboard`
+
+Get analytics dashboard.
+
+```typescript
+{
+  name: "sales_analytics_dashboard",
+  description: "Get growth analytics",
+  inputSchema: {
+    type: "object",
+    properties: {
+      period: { enum: ["7d", "30d", "90d", "ytd"] }
+    }
+  }
+}
+```
+
+### `sales_leads_list`
+
+Get leads by criteria.
+
+```typescript
+{
+  name: "sales_leads_list",
+  description: "List and filter leads",
+  inputSchema: {
+    type: "object",
+    properties: {
+      stage: { enum: ["awareness", "consideration", "decision", "customer"] },
+      score_min: { type: "number" },
+      limit: { type: "number" }
+    }
+  }
+}
+```
+
+### `sales_agents_chat`
+
+Chat with an agent.
+
+```typescript
+{
+  name: "sales_agents_chat",
+  description: "Send a message to an AI agent",
+  inputSchema: {
+    type: "object",
+    properties: {
+      agent_id: { type: "string" },
+      message: { type: "string" }
+    },
+    required: ["agent_id", "message"]
+  }
+}
+```
+
+### `sales_optimize`
+
+Get optimization recommendations.
+
+```typescript
+{
+  name: "sales_optimize",
+  description: "Get AI recommendations to improve performance",
+  inputSchema: {
+    type: "object",
+    properties: {
+      scope: { enum: ["all", "campaign", "channel"] },
+      scope_id: { type: "string" }
+    }
+  }
+}
+```
+
+## Resources
+
+```typescript
+resources: [
+  {
+    uri: "sales://campaigns/active",
+    name: "Active Campaigns",
+    mimeType: "application/json"
+  },
+  {
+    uri: "sales://analytics/realtime",
+    name: "Real-time Analytics",
+    mimeType: "application/json"
+  },
+  {
+    uri: "sales://agents",
+    name: "Sales Agents",
+    mimeType: "application/json"
+  }
+]
+```
+
+## Prompts
+
+```typescript
+prompts: [
+  {
+    name: "launch_campaign",
+    description: "Launch a multi-channel campaign",
+    arguments: [
+      { name: "goal", required: true },
+      { name: "budget", required: false }
+    ]
+  },
+  {
+    name: "weekly_review",
+    description: "Generate weekly performance review",
+    arguments: []
+  },
+  {
+    name: "content_plan",
+    description: "Create a content calendar",
+    arguments: [{ name: "themes", required: true }]
+  }
+]
+```
+
+## Example Interaction
+
+```
+User: "Launch a campaign for our new AI feature"
+
+AI: [calls sales_content_generate for blog post]
+    [calls sales_campaign_create]
+    [calls sales_campaign_deploy]
+
+"I've launched your AI Feature campaign!
+
+Channels activated:
+  📝 Content: 3 articles scheduled
+  📱 Social: 12 posts queued
+  📧 Outbound: Sequence ready
+
+Agents working:
+  ✍️ Reed is writing the launch blog post
+  📣 Mark is scheduling LinkedIn content
+  📧 Sarah is preparing outreach
+
+Estimated reach: ~50,000 impressions
+
+Track progress with:
+  sales watch --campaign cmp_ai_feature
+
+Or ask me for updates anytime!"
+```
