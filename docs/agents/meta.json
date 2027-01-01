@@ -1,6 +1,0 @@
-{
-  "title": "Agents",
-  "description": "AI agents that power your startup",
-  "root": true,
-  "pages": ["index", "leadership", "execution"]
-}

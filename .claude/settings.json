@@ -1,9 +1,0 @@
-{
-  "enabledMcpjsonServers": [
-    "beads"
-  ],
-  "enabledPlugins": {
-    "beads@beads-marketplace": true,
-    "payload@payload-marketplace": true
-  }
-}
